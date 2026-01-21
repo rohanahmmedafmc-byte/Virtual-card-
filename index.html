@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credify</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  background: #f6f6f8;
+  color: #222;
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* LOGO */
+.logo {
+  text-align: center;
+  margin: 10px 0 25px;
+}
+
+/* HEADINGS */
+h1 {
+  font-size: 22px;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* INPUTS */
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #7B2CBF;
+}
+
+/* BUTTONS */
+button {
+  width: 100%;
+  padding: 15px;
+  border-radius: 16px;
+  border: none;
+  font-size: 16px;
+  background: #7B2CBF;
+  color: white;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.secondary {
+  background: #5A189A;
+}
+
+/* CARD */
+.fancy-card {
+  position: relative;
+  overflow: hidden;
+  margin-top: 28px;
+  height: 230px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #7b2cbf, #9d4edd);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ABSTRACT SHAPES */
+.card-bg-shape {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.shape1 {
+  width: 280px;
+  height: 280px;
+  top: -140px;
+  right: -100px;
+  background: rgba(255,255,255,0.18);
+}
+
+.shape2 {
+  width: 240px;
+  height: 240px;
+  bottom: -140px;
+  left: -80px;
+  background: rgba(0,0,0,0.18);
+}
+
+/* CARD CONTENT */
+.card-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+}
+
+.card-header {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  opacity: 0.9;
+}
+
+.card-main {
+  margin-top: 20px;
+}
+
+.card-name {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.card-role {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* FOOTER */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.card-info {
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+.qr {
+  background: white;
+  padding: 6px;
+  border-radius: 10px;
+  width: 64px;
+  height: 64px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LOGO -->
+  <div class="logo">
+    <svg width="150" height="42" viewBox="0 0 150 42">
+      <rect x="2" y="7" rx="8" ry="8" width="28" height="28" stroke="#7B2CBF" stroke-width="3"/>
+      <path d="M12 21c0-6 6-10 12-10" stroke="#7B2CBF" stroke-width="3" stroke-linecap="round"/>
+      <text x="42" y="30" font-size="22" fill="#5A189A" font-weight="600">Credify</text>
+    </svg>
+  </div>
+
+  <h1>Create your digital card</h1>
+  <div class="subtitle">Tap • Scan • Connect</div>
+
+  <!-- FORM -->
+  <input id="name" placeholder="Full Name">
+  <input id="role" placeholder="Role / Title">
+  <input id="phone" placeholder="Phone">
+  <input id="email" placeholder="Email">
+  <input id="website" placeholder="Website or profile link">
+
+  <button onclick="generateCard()">Generate Card</button>
+
+  <!-- CARD -->
+  <div class="fancy-card" id="card">
+    <div class="card-bg-shape shape1"></div>
+    <div class="card-bg-shape shape2"></div>
+
+    <div class="card-content">
+      <div class="card-header">Credify</div>
+
+      <div class="card-main">
+        <div class="card-name" id="cName">Your Name</div>
+        <div class="card-role" id="cRole">Your Role</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-info">
+          <div id="cEmail"></div>
+          <div id="cPhone"></div>
+        </div>
+        <img id="qr" class="qr">
+      </div>
+    </div>
+  </div>
+
+  <button class="secondary" onclick="downloadCard()">Download Card</button>
+  <button class="secondary" onclick="writeNFC()">Write to NFC</button>
+
+</div>
+
+<!-- html-to-image CDN -->
+<script src="https://unpkg.com/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+
+<script>
+let cardURL = ""
+
+function generateCard() {
+  const name = document.getElementById("name").value || "Your Name"
+  const role = document.getElementById("role").value || ""
+  const phone = document.getElementById("phone").value || ""
+  const email = document.getElementById("email").value || ""
+  const website = document.getElementById("website").value || ""
+
+  document.getElementById("cName").innerText = name
+  document.getElementById("cRole").innerText = role
+  document.getElementById("cPhone").innerText = phone
+  document.getElementById("cEmail").innerText = email
+
+  cardURL = website || ("https://credify.local/" + name.replace(/\s+/g,"").toLowerCase())
+
+  document.getElementById("qr").src =
+    "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" +
+    encodeURIComponent(cardURL)
+}
+
+function downloadCard() {
+  const card = document.getElementById("card")
+
+  htmlToImage.toPng(card)
+    .then(function (dataUrl) {
+      const link = document.createElement("a")
+      link.download = "credify-card.png"
+      link.href = dataUrl
+      link.click()
+    })
+    .catch(function (error) {
+      alert("Failed to download card")
+    })
+}
+
+async function writeNFC() {
+  if (!cardURL) {
+    alert("Generate the card first")
+    return
+  }
+
+  if ("NDEFWriter" in window) {
+    try {
+      const ndef = new NDEFWriter()
+      await ndef.write(cardURL)
+      alert("NFC written successfully!")
+    } catch (e) {
+      alert("NFC write failed")
+    }
+  } else {
+    alert("NFC not supported on this device")
+  }
+}
+</script>
+
+</body>
+</html>
